@@ -1,0 +1,153 @@
+.todo-list {
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+}
+
+.empty-state {
+  padding: 60px 20px;
+  text-align: center;
+  color: #6c757d;
+  background: white;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-state p {
+  font-size: 18px;
+  margin: 0;
+  opacity: 0.7;
+}
+
+.todos-container {
+  flex: 1;
+  max-height: 500px;
+  overflow-y: auto;
+  background: white;
+}
+
+.todos-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.todos-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.todos-container::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.todos-container::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+.todo-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 25px;
+  background-color: #f8f9fa;
+  border-top: 1px solid #e9ecef;
+  font-size: 14px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.todo-count {
+  color: #495057;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 8px;
+  background: white;
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+}
+
+.filter-btn {
+  padding: 8px 16px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  font-weight: 500;
+  color: #6c757d;
+}
+
+.filter-btn.active {
+  background: #667eea;
+  color: white;
+  box-shadow: 0 2px 4px rgba(102, 126, 234, 0.3);
+}
+
+.filter-btn:hover:not(.active) {
+  background: #e9ecef;
+  color: #495057;
+}
+
+.clear-completed {
+  padding: 8px 16px;
+  border: 1px solid #dc3545;
+  background: white;
+  color: #dc3545;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.clear-completed:hover {
+  background: #dc3545;
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
+}
+
+.clear-completed:active {
+  transform: translateY(0);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .todo-footer {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+  
+  .filter-buttons {
+    order: -1;
+  }
+  
+  .todo-count {
+    order: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .todo-footer {
+    padding: 15px 20px;
+  }
+  
+  .filter-buttons {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .filter-btn {
+    flex: 1;
+    padding: 10px;
+    font-size: 13px;
+  }
+}
